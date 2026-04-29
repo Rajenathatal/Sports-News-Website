@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports News Website</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    /* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #020215;
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #130040d7;
+    padding: 15px;
+    color: white;
+    box-shadow: 0 4px 8px rgb(0, 0, 0);
+}
+
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.navbar ul li a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    text-align: center;
+    background: #130040d7;
+    color: rgb(255, 255, 255);
+    padding: 60px 20px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.content {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 25px;
+    background: #02021c;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+}
+
+/* News Page Specific Styles */
+#sports-news {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+.news-card {
+    background: black;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.news-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+.news-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
+}
+
+.news-card:hover .news-image {
+    transform: scale(1.1);
+}
+
+.news-content {
+    padding: 20px;
+}
+
+.news-headline {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: white;
+    transition: color 0.3s ease-in-out;
+}
+
+.news-card:hover .news-headline {
+    color: #0073e6;
+}
+
+.news-summary {
+    font-size: 14px;
+    color: white;
+    line-height: 1.6;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 15px;
+    color: #ffbc03;
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-bottom 0.3s ease-in-out;
+}
+
+.read-more:hover {
+    text-decoration: none;
+    border-bottom: 2px solid #ffbc03;
+}
+
+/* Sidebar for Trending News */
+.sidebar {
+    background: black;
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background 0.3s ease-in-out;
+}
+
+.sidebar ul li:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar ul li a {
+    color: #ffcc00;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #130040d7;
+    color: white;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+#video-highlights, #image-gallery {
+    background: black;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+    <nav class="navbar">
+        <h1>🏆 Sports News</h1>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="#live-scores">Live Scores</a></li>
+            <li><a href="#schedule">Match Schedule</a></li>
+            <li><a href="#players">Player Status</a></li>
+            <li><a href="#highlights">Highlights</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+        </ul>
+    </nav>
+    
+    <header class="hero">
+        <h2>Welcome to Sports News</h2>
+        <p>Stay updated with the latest sports news, scores, and highlights.</p>
+    </header>
+    
+    <section id="live-scores" class="content card">
+        <h2>📊 Live Scores</h2>
+        <div id="scores" class="info-box">
+            <a href="#live-scores">Go to Live Scores</a>
+        </div>
+    </section>
+    
+    <section id="schedule" class="content card">
+        <h2>📅 Match Schedule</h2>
+        <div id="match-schedule" class="info-box">
+            <a href="#schedule">Go to Match Schedule</a>
+        </div>
+    </section>
+    
+    <section id="players" class="content card">
+        <h2>⚽ Player Status</h2>
+        <div id="player-status" class="info-box">
+            <a href="#players">Go to Player Status</a>
+        </div>
+    </section>
+    
+    <section id="highlights" class="content card">
+        <h2>🎥 Video Highlights</h2>
+        <div id="video-highlights" class="info-box">
+            <a href="#highlights">Go to Highlights</a>
+        </div>
+    </section>
+    
+    <section id="gallery" class="content card">
+        <h2>📸 Image Gallery</h2>
+        <div id="image-gallery" class="info-box">
+            <a href="#gallery">Go to Image Gallery</a>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2025 Sports News. All rights reserved.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

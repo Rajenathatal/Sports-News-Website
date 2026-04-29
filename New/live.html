@@ -1,0 +1,335 @@
+<!DOCTYPE html>   
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sports Updates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background: #0a0a0a;
+      font-family: 'Poppins', Arial, sans-serif;
+      color: #eee;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    a {
+      text-decoration: none;
+      color: #0af;
+      font-size: 28px;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 20px;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: #08c;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 15px;
+    }
+    h1 {
+      text-align: center;
+      font-weight: 600;
+      font-size: 2.8rem;
+      margin-bottom: 30px;
+      color: #0af;
+      text-shadow: 0 0 8px #0af;
+    }
+    h2, h3 {
+      font-weight: 600;
+      color: #0af;
+      margin-bottom: 15px;
+      text-shadow: 0 0 6px #0afaa;
+    }
+
+    /* Section Containers */
+    #scores, #live-match, #player-status, #match-schedule, #video-highlights, #image-gallery {
+      background: #111;
+      padding: 20px 25px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 15px rgba(10, 170, 255, 0.3);
+      transition: box-shadow 0.3s ease;
+    }
+    #scores:hover, #live-match:hover, #player-status:hover, #match-schedule:hover,
+    #video-highlights:hover, #image-gallery:hover {
+      box-shadow: 0 0 25px rgba(10, 170, 255, 0.6);
+    }
+
+    /* Match Scores */
+    .scoreboard-row {
+      background: rgba(10, 170, 255, 0.07);
+      padding: 15px 20px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      user-select: none;
+    }
+
+    /* Live Match */
+    #live-match .live-title {
+      color: #0f0;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      text-shadow: 0 0 6px #0f0;
+    }
+    .team {
+      display: flex;
+      justify-content: space-between;
+      background: #222;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      transition: background-color 0.3s ease;
+    }
+    .team:hover {
+      background: #0a0a0a;
+    }
+    .team span {
+      font-size: 1.1rem;
+      color: #ccc;
+    }
+    .score {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0af;
+    }
+
+    /* Player Status */
+    #player-status {
+      cursor: default;
+    }
+    .player-status-row {
+      padding: 15px 20px;
+      background: #222;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .player-status-row:hover {
+      background-color: #0a3d6b;
+    }
+    .player-name {
+      color: orange;
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .player-stats {
+      font-size: 0.95rem;
+      color: #ddd;
+      line-height: 1.4;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+    .player-status-row.active .player-stats {
+      max-height: 100px;
+      opacity: 1;
+    }
+
+    /* Match Schedule */
+    .match-schedule-row {
+      background: rgba(10, 170, 255, 0.07);
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-weight: 500;
+      font-size: 1.1rem;
+      user-select: none;
+    }
+
+    /* Gallery */
+    #image-gallery {
+      padding-bottom: 10px;
+    }
+    .gallery-slider {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+    .gallery-item img {
+      width: 300px;
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(10,170,255,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .gallery-item img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(10,170,255,0.8);
+    }
+
+    /* Video Highlights */
+    #video-highlights {
+      padding-top: 0;
+    }
+    .highlight-slider {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .highlight-item {
+      width: 300px;
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(10,170,255,0.4);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .highlight-item:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(10,170,255,0.8);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #666;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .team {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .gallery-item img,
+      .highlight-item {
+        width: 90vw;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="News.html"><strong>NEWS</strong></a>
+
+  <div class="container">
+    <h1>&#x26BD; FIFA Updates Website</h1>
+
+    <!-- Match Scores -->
+    <div id="scores">
+      <h3>&#x1F9EE; Match Scores Below</h3>
+      <div class="scoreboard-row">Match One: Real Madrid - 2 Goals vs Barcelona - 3 Goals</div>
+      <div class="scoreboard-row">Match Two: Manchester United - 0 Goals vs Chelsea - 4 Goals</div>
+      <div class="scoreboard-row">Match Three: Liverpool - 1 Goal vs Bayern Munich - 1 Goal</div>
+    </div>
+
+    <!-- Live Match -->
+    <div id="live-match">
+      <div class="live-title">&#x1F7E2; LIVE: Manchester United vs Barcelona</div>
+      <div class="team">
+        <span>Manchester United</span>
+        <span class="score" id="score1">0</span>
+      </div>
+      <div class="team">
+        <span>Barcelona</span>
+        <span class="score" id="score2">0</span>
+      </div>
+    </div>
+
+    <!-- Player Status -->
+    <div id="player-status">
+      <h3>&#x1F3C6; Player Status</h3>
+      <div class="player-status-row">
+        <span class="player-name">Lionel Messi (Inter Miami)</span>
+        <p class="player-stats">Goals: 1 | Assists: 2 | Passes: 45 | Yellow: 0 | Red: 0</p>
+      </div>
+      <div class="player-status-row">
+        <span class="player-name">Cristiano Ronaldo (Al Nassr)</span>
+        <p class="player-stats">Goals: 2 | Assists: 1 | Passes: 38 | Yellow: 1 | Red: 0</p>
+      </div>
+      <div class="player-status-row">
+        <span class="player-name">Kylian Mbappe (PSG)</span>
+        <p class="player-stats">Goals: 0 | Assists: 1 | Passes: 40 | Yellow: 0 | Red: 0</p>
+      </div>
+    </div>
+
+    <!-- Match Schedule -->
+    <div id="match-schedule">
+      <h3>&#x1F4C5; Upcoming Matches</h3>
+      <div class="match-schedule-row">Real Madrid vs PSG — 7:00 PM</div>
+      <div class="match-schedule-row">Barcelona vs Juventus — 9:00 PM</div>
+      <div class="match-schedule-row">Man City vs Chelsea — 6:00 PM</div>
+    </div>
+
+    <!-- Video Highlights -->
+    <div id="video-highlights">
+      <h3>&#x1F4F8; Video Highlights</h3>
+      <div class="highlight-slider">
+        <video class="highlight-item" controls>
+          <source src="videos/highlight1.mp4" type="video/mp4" />
+        </video>
+        <video class="highlight-item" controls>
+          <source src="videos/highlight2.mp4" type="video/mp4" />
+        </video>
+        <video class="highlight-item" controls>
+          <source src="videos/highlight3.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+
+    <!-- Image Gallery -->
+    <div id="image-gallery">
+      <h2>&#x1F4F8; Image Gallery</h2>
+      <div class="gallery-slider">
+        <div class="gallery-item"><img src="images/gallery1.jpg" alt="Gallery 1" /></div>
+        <div class="gallery-item"><img src="images/gallery2.jpg" alt="Gallery 2" /></div>
+        <div class="gallery-item"><img src="images/gallery3.jpg" alt="Gallery 3" /></div>
+        <div class="gallery-item"><img src="images/gallery4.jpg" alt="Gallery 4" /></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>2025 Sports News. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Live Match Simulated Updates
+    let score1 = 0;
+    let score2 = 0;
+
+    setInterval(() => {
+      if (Math.random() < 0.5) {
+        score1 += Math.floor(Math.random() * 2);
+      } else {
+        score2 += Math.floor(Math.random() * 2);
+      }
+      document.getElementById('score1').textContent = score1;
+      document.getElementById('score2').textContent = score2;
+    }, 6000);
+
+    // Player Status toggle details with smooth expand
+    document.querySelectorAll('.player-status-row').forEach(row => {
+      row.addEventListener('click', () => {
+        row.classList.toggle('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

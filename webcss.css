@@ -1,0 +1,204 @@
+    body {
+      background: #0a0a0a;
+      font-family: 'Poppins', Arial, sans-serif;
+      color: #eee;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    a {
+      text-decoration: none;
+      color: #0af;
+      font-size: 28px;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 20px;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: #08c;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 15px;
+    }
+    h1 {
+      text-align: center;
+      font-weight: 600;
+      font-size: 2.8rem;
+      margin-bottom: 30px;
+      color: #0af;
+      text-shadow: 0 0 8px #0af;
+    }
+    h2, h3 {
+      font-weight: 600;
+      color: #0af;
+      margin-bottom: 15px;
+      text-shadow: 0 0 6px #0afaa;
+    }
+
+    /* Section Containers */
+    #scores, #live-match, #player-status, #match-schedule, #video-highlights, #image-gallery {
+      background: #111;
+      padding: 20px 25px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 15px rgba(10, 170, 255, 0.3);
+      transition: box-shadow 0.3s ease-in-out;
+    }
+    #scores:hover, #live-match:hover, #player-status:hover, #match-schedule:hover,
+    #video-highlights:hover, #image-gallery:hover {
+      box-shadow: 0 0 25px rgba(10, 170, 255, 0.6);
+    }
+
+    /* Match Scores */
+    .scoreboard-row {
+      background: rgba(10, 170, 255, 0.07);
+      padding: 15px 20px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      user-select: none;
+    }
+
+    .team {
+      display: flex;
+      justify-content: space-between;
+      background: #222;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      transition: background-color 0.3s ease;
+    }
+    .team:hover {
+      background: #0a0a0a;
+    }
+    .team span {
+      font-size: 1.1rem;
+      color: #ccc;
+    }
+    .score {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0af;
+    }
+
+
+    .player-status-row {
+      padding: 15px 20px;
+      background: #222;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+
+    }
+    .player-status-row:hover {
+      background-color: #0a3d6b;
+    }
+    .player-name {
+      color: orange;
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .player-stats {
+      font-size: 0.95rem;
+      color: #ddd;
+      line-height: 1.4;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+    .player-status-row.active .player-stats {
+      max-height: 100px;
+      opacity: 1;
+    }
+
+    /* Match Schedule */
+    .match-schedule-row {
+      background: rgba(10, 170, 255, 0.07);
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-weight: 500;
+      font-size: 1.1rem;
+  
+    }
+
+    /* Gallery */
+    #image-gallery {
+      padding-bottom: 10px;
+    }
+    .gallery-slider {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+    .gallery-item img {
+      width: 300px;
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(10,170,255,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+
+    }
+    .gallery-item img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(10,170,255,0.8);
+    }
+
+    /* Video Highlights */
+    #video-highlights {
+      padding-top: 0;
+    }
+    .highlight-slider {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .highlight-item {
+      width: 300px;
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(10,170,255,0.4);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .highlight-item:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(10,170,255,0.8);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #666;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+ //* mobile */
+    @media (max-width: 768px) {
+      .team {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .gallery-item img,
+      .highlight-item {
+        width: 90vw;
+      }
+    }
